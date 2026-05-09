@@ -1,4 +1,4 @@
-import type { District } from "../types.js";
+import type { District, Location } from "../types.js";
 import rawData from "../data.json" with { type: "json" };
 
 let _all: District[] | null = null;
@@ -29,4 +29,14 @@ export function getDistricts(provinceCode?: string): District[] {
 
 export function getByUbigeo(ubigeo: string): District | undefined {
   return getAll().find((d) => d.ubigeo === ubigeo);
+}
+
+export function getLocation(ubigeo: string): Location | undefined {
+  const row = rawData.find((r) => r.ubigeo === ubigeo);
+  if (!row) return undefined;
+  return {
+    department: row.department,
+    province: row.province,
+    district: row.district,
+  };
 }

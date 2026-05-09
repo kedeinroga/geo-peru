@@ -92,6 +92,21 @@ interface District {
 
 Returns the district with the given ubigeo, or `undefined` if not found.
 
+### `getLocation(ubigeo)`
+
+Returns the department, province, and district names for a given 6-digit ubigeo, or `undefined` if not found.
+
+```ts
+interface Location {
+  department: string;
+  province: string;
+  district: string;
+}
+
+getLocation("150101");
+// { department: "Loreto", province: "Maynas", district: "Iquitos" }
+```
+
 ## Department codes
 
 | Code | Department    | Code | Department    |

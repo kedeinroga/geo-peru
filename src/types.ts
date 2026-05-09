@@ -9,6 +9,12 @@ export interface Province {
   departmentCode: string;
 }
 
+export interface Location {
+  department: string;
+  province: string;
+  district: string;
+}
+
 export interface District {
   ubigeo: string;
   name: string;
